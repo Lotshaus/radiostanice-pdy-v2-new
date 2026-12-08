@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rádiovky Poděbrady — 1923 | Sto padesát metrů k nebesům</title>
+<meta name="description" content="Příběh největší vysílací stanice první republiky: dva 150metrové stožáry, 9 000 metrů měděné protiváhy a plán na zaoceánské spojení. Podle článku z časopisu Radioamatér (1923).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306080b'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23e8a878'/%3E%3Cpath d='M9 16a7 7 0 0 1 14 0M5.5 16a10.5 10.5 0 0 1 21 0' fill='none' stroke='%23e8a878' stroke-opacity='.5' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { 900: '#06080b', 800: '#0a0d12', 700: '#10141b' },
+          copper: { 200: '#f7dcc4', 300: '#f2c39c', 400: '#e8a878', 500: '#dd8f5a', 600: '#c47646' },
+          signal: '#7fd1c8'
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'ui-sans-serif', 'sans-serif'],
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root { color-scheme: dark; }
+  html { scroll-padding-top: 96px; }
+  body {
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(221, 143, 90, .13), transparent 62%),
+      radial-gradient(900px 520px at 88% 2%, rgba(127, 209, 200, .08), transparent 58%),
+      #06080b;
+    color: #e9e6e1;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: #dd8f5a; color: #06080b; }
+
+  .grain {
+    position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .card {
+    position: relative;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: linear-gradient(158deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .018) 58%, rgba(255, 255, 255, .03));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 30px 80px -50px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1), border-color .5s ease, box-shadow .5s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 168, 120, .34);
+    box-shadow: 0 34px 90px -50px rgba(232, 168, 120, .45), inset 0 1px 0 rgba(255, 255, 255, .07);
+  }
+  @media (hover: none) {
+    .card:hover { transform: none; border-color: rgba(255, 255, 255, .08); box-shadow: 0 30px 80px -50px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05); }
+  }
+
+  .spot::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(232, 168, 120, .16), transparent 62%);
+    opacity: 0; transition: opacity .5s ease;
+  }
+  .spot:hover::before { opacity: 1; }
+
+  .js .reveal {
+    opacity: 0; filter: blur(10px);
+    transition: opacity .9s ease, filter .9s ease, transform .5s cubic-bezier(.2, .7, .2, 1), border-color .5s ease, box-shadow .5s ease;
+    transition-delay: var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s;
+  }
+  .js .reveal.in { opacity: 1; filter: blur(0); }
+
+  #site-header { transition: background .4s ease, border-color .4s ease, backdrop-filter .4s ease; }
+  #site-header.scrolled {
+    background: rgba(6, 8, 11, .74);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, .08);
+  }
+
+  #mobile-menu { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .45s cubic-bezier(.2, .7, .2, 1), opacity .3s ease; }
+  #mobile-menu.open { max-height: 340px; opacity: 1; }
+
+  .bar-fill { width: 0; transition: width 1.6s cubic-bezier(.2, .7, .2, 1); }
+  .bar-fill.animate { width: var(--w, 0%); }
+
+  .marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .pulse {
+    position: absolute; left: 50%; bottom: 12px; width: 280px; height: 280px;
+    border: 1px solid rgba(232, 168, 120, .3); border-radius: 9999px;
+    transform: translateX(-50%) scale(.5); animation: pulse 7.5s ease-out infinite;
+    pointer-events: none;
+  }
+  .pulse:nth-child(2) { animation-delay: 2.5s; }
+  .pulse:nth-child(3) { animation-delay: 5s; }
+  @keyframes pulse {
+    0% { transform: translateX(-50%) scale(.45); opacity: .55; }
+    75% { opacity: 0; }
+    100% { transform: translateX(-50%) scale(1.45); opacity: 0; }
+  }
+
+  .signal-track { position: relative; height: 2px; overflow: hidden; border-radius: 9999px;
+    background: linear-gradient(90deg, transparent, rgba(232, 168, 120, .22) 15%, rgba(232, 168, 120, .22) 85%, transparent); }
+  .signal-track::after {
+    content: ""; position: absolute; top: 50%; left: -25%; width: 90px; height: 2px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, transparent, #f2c39c);
+    box-shadow: 0 0 14px #e8a878;
+    animation: signal 3.8s linear infinite;
+  }
+  @keyframes signal { 0% { left: -25%; } 100% { left: 110%; } }
+
+  .float-slow { animation: float 7s ease-in-out infinite; }
+  .float-slow.delay { animation-delay: 3.2s; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #f7dcc4 0%, #e8a878 45%, #c47646 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #e8a878; outline-offset: 3px; border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    .js .reveal { opacity: 1; filter: none; }
+  }
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
+    <a href="#top" class="group flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 transition group-hover:border-copper-400/40 group-hover:bg-white/10">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-copper-300" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+          <path d="M6.5 17.5a7.8 7.8 0 0 1 0-11M17.5 6.5a7.8 7.8 0 0 1 0 11M3.4 20.6a12.2 12.2 0 0 1 0-17.2M20.6 3.4a12.2 12.2 0 0 1 0 17.2"/>
+        </svg>
+      </span>
+      <span class="font-display text-[13px] uppercase tracking-[0.2em] text-white/80">
+        Rádiovky <span class="text-copper-400">·</span> Poděbrady
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 text-sm text-white/55 md:flex" aria-label="Hlavní navigace">
+      <a href="#historie" class="transition hover:text-copper-300">Historie</a>
+      <a href="#technika" class="transition hover:text-copper-300">Technika</a>
+      <a href="#vysilace" class="transition hover:text-copper-300">Vysílače</a>
+      <a href="#archiv" class="transition hover:text-copper-300">Archiv</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#archiv" class="hidden rounded-full border border-copper-400/30 bg-copper-400/10 px-4 py-2 text-xs font-medium tracking-wide text-copper-200 transition hover:border-copper-400/60 hover:bg-copper-400/20 sm:inline-block">
+        Rok 1923
+      </a>
+      <button id="menu-btn" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otevřít menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="border-t border-white/[0.06] bg-ink-900/95 px-6 backdrop-blur-xl md:hidden">
+    <nav class="flex flex-col gap-1 py-4 text-sm" aria-label="Mobilní navigace">
+      <a href="#historie" class="rounded-lg px-3 py-3 text-white/70 transition hover:bg-white/5 hover:text-copper-300">Historie</a>
+      <a href="#technika" class="rounded-lg px-3 py-3 text-white/70 transition hover:bg-white/5 hover:text-copper-300">Technika</a>
+      <a href="#vysilace" class="rounded-lg px-3 py-3 text-white/70 transition hover:bg-white/5 hover:text-copper-300">Vysílače</a>
+      <a href="#archiv" class="rounded-lg px-3 py-3 text-white/70 transition hover:bg-white/5 hover:text-copper-300">Archiv</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="relative mx-auto max-w-7xl px-5 pb-10 pt-32 sm:px-8 sm:pt-40">
+    <div class="pointer-events-none absolute -top-24 right-0 select-none font-display text-[13rem] leading-none text-white/[0.025] sm:text-[19rem]" aria-hidden="true">1923</div>
+
+    <div class="relative grid items-stretch gap-6 lg:grid-cols-12">
+      <div class="reveal lg:col-span-7 lg:pr-6" style="--d:40ms">
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] text-white/55">
+          <span class="relative flex h-1.5 w-1.5">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-copper-400 opacity-70"></span>
+            <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-copper-400"></span>
+          </span>
+          Archiv · Radioamatér, č. 15 / ročník I.
+        </div>
+
+        <h1 class="font-display text-5xl font-semibold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Rádiovky<br>
+          <span class="gradient-text">Poděbrady</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl font-display text-xl font-medium leading-snug text-white/75 sm:text-2xl">
+          Sto padesát metrů k nebesům.
+        </p>
+
+        <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-white/50 sm:text-base">
+          Na poděbradské rovině vyrostla největší vysílací stanice mladé republiky.
+          Dva ocelové stožáry, devět kilometrů měděné protiváhy v zemi a plán,
+          jak spojit Evropu s Amerikou.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#technika" class="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-copper-400 to-copper-500 px-6 py-3 text-sm font-semibold text-ink-900 shadow-[0_18px_40px_-18px_rgba(221,143,90,.8)] transition hover:brightness-110">
+            Prozkoumat stanici
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-0.5">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <a href="#archiv" class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/75 backdrop-blur transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white">
+            Původní článek
+          </a>
+        </div>
+
+        <p class="mt-6 text-xs text-white/30">Podle článku z časopisu Radioamatér, 1923</p>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="reveal relative lg:col-span-5" style="--d:160ms">
+        <div class="card spot relative flex min-h-[400px] flex-col justify-end overflow-hidden p-6 sm:min-h-[480px] lg:h-full">
+          <div class="absolute inset-0 opacity-[0.35]" style="background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);" aria-hidden="true"></div>
+
+          <div class="pulse" aria-hidden="true"></div>
+          <div class="pulse" aria-hidden="true"></div>
+          <div class="pulse" aria-hidden="true"></div>
+
+          <div class="float-slow absolute left-4 top-4 rounded-2xl border border-white/10 bg-ink-900/70 px-3.5 py-2.5 backdrop-blur-md sm:left-5 sm:top-5">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-white/40">V provozu</p>
+            <p class="mt-1 font-display text-sm text-copper-200">5 kW · Telefunken</p>
+          </div>
+          <div class="float-slow delay absolute right-4 top-20 rounded-2xl border border-white/10 bg-ink-900/70 px-3.5 py-2.5 backdrop-blur-md sm:right-5">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-white/40">Ve stavbě</p>
+            <p class="mt-1 font-display text-sm text-signal/90">100 kW · Latour-Bethenot</p>
+          </div>
+
+          <svg viewBox="0 0 460 340" class="relative z-10 mt-16 w-full" role="img" aria-label="Silueta dvou stožárů se střechovitou anténou a měděnou protiváhou pod zemí">
+            <defs>
+              <linearGradient id="copperGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f7dcc4"/>
+                <stop offset=".55" stop-color="#e8a878"/>
+                <stop offset="1" stop-color="#a85f38"/>
+              </linearGradient>
+              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- protiváha -->
+            <g stroke="#c47646" stroke-opacity=".35" stroke-dasharray="5 7" stroke-width="1">
+              <line x1="12" y1="306" x2="448" y2="306"/>
+              <line x1="26" y1="315" x2="434" y2="315"/>
+              <line x1="44" y1="324" x2="416" y2="324"/>
+              <line x1="70" y1="332" x2="390" y2="332"/>
+              <line x1="120" y1="306" x2="200" y2="332"/>
+              <line x1="340" y1="306" x2="260" y2="332"/>
+            </g>
+
+            <!-- země -->
+            <line x1="0" y1="300" x2="460" y2="300" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <ellipse cx="230" cy="300" rx="170" ry="12" fill="#e8a878" opacity=".07"/>
+
+            <!-- postranní sloupy -->
+            <g stroke="url(#copperGrad)" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+              <line x1="40" y1="300" x2="40" y2="268"/>
+              <line x1="420" y1="300" x2="420" y2="268"/>
+              <line x1="30" y1="300" x2="50" y2="300"/>
+              <line x1="410" y1="300" x2="430" y2="300"/>
+            </g>
+
+            <!-- anténa -->
+            <g fill="none" stroke="url(#copperGrad)" stroke-width="1.5" filter="url(#softGlow)" opacity=".95">
+              <path d="M40 268 L130 108"/>
+              <path d="M130 108 Q230 174 330 108"/>
+              <path d="M330 108 L420 268"/>
+              <path d="M130 108 L230 138 L330 108" stroke-opacity=".35" stroke-width="1"/>
+            </g>
+            <circle cx="230" cy="138" r="2.6" fill="#f7dcc4"/>
+
+            <!-- stožár A -->
+            <g fill="none" stroke="url(#copperGrad)" stroke-width="1.4" stroke-linecap="round">
+              <path d="M114 300 L130 40"/>
+              <path d="M146 300 L130 40"/>
+              <path d="M115 280 L145 280 M117 255 L143 255 M118 230 L142 230 M120 205 L140 205 M121 180 L139 180 M123 155 L137 155 M124 130 L136 130 M126 105 L134 105 M127 80 L133 80"/>
+              <path d="M115 280 L145 258 M117 255 L143 233 M118 230 L142 208 M120 205 L140 183 M121 180 L139 158" stroke-opacity=".55"/>
+            </g>
+            <!-- stožár B -->
+            <g fill="none" stroke="url(#copperGrad)" stroke-width="1.4" stroke-linecap="round">
+              <path d="M314 300 L330 40"/>
+              <path d="M346 300 L330 40"/>
+              <path d="M315 280 L345 280 M317 255 L343 255 M318 230 L342 230 M320 205 L340 205 M321 180 L339 180 M323 155 L337 155 M324 130 L336 130 M326 105 L334 105 M327 80 L333 80"/>
+              <path d="M315 280 L345 258 M317 255 L343 233 M318 230 L342 208 M320 205 L340 183 M321 180 L339 158" stroke-opacity=".55"/>
+            </g>
+
+            <!-- vrcholy -->
+            <circle cx="130" cy="40" r="3" fill="#f7dcc4"/>
+            <circle cx="330" cy="40" r="3" fill="#f7dcc4"/>
+            <circle cx="130" cy="40" r="9" fill="#f7dcc4" opacity=".12"/>
+            <circle cx="330" cy="40" r="9" fill="#f7dcc4" opacity=".12"/>
+
+            <!-- kóty -->
+            <g fill="rgba(255,255,255,.38)" font-family="Inter, sans-serif" font-size="10" letter-spacing="1">
+              <text x="352" y="175">150 m</text>
+              <text x="196" y="292" text-anchor="middle">protiváha · 9 000 m</text>
+            </g>
+            <line x1="338" y1="40" x2="338" y2="300" stroke="rgba(255,255,255,.16)" stroke-dasharray="2 5"/>
+            <line x1="344" y1="40" x2="332" y2="40" stroke="rgba(255,255,255,.3)"/>
+            <line x1="344" y1="300" x2="332" y2="300" stroke="rgba(255,255,255,.3)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div class="card spot reveal p-5 sm:p-6" style="--d:80ms">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-white/40">Výška stožárů</p>
+        <p class="mt-4 font-display text-4xl tracking-tight text-white sm:text-5xl"><span data-count="150">150</span><span class="ml-1 align-top text-xl text-copper-400">m</span></p>
+        <p class="mt-2 text-xs leading-relaxed text-white/40">Ocelové masty viditelné z kilometrů</p>
+      </div>
+      <div class="card spot reveal p-5 sm:p-6" style="--d:140ms">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-white/40">Plánovaný výkon</p>
+        <p class="mt-4 font-display text-4xl tracking-tight text-white sm:text-5xl"><span data-count="100">100</span><span class="ml-1 align-top text-xl text-copper-400">kW</span></p>
+        <p class="mt-2 text-xs leading-relaxed text-white/40">Systém Latour-Bethenot</p>
+      </div>
+      <div class="card spot reveal p-5 sm:p-6" style="--d:200ms">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-white/40">Měděná protiváha</p>
+        <p class="mt-4 font-display text-4xl tracking-tight text-white sm:text-5xl"><span data-count="9000">9 000</span><span class="ml-1 align-top text-xl text-copper-400">m</span></p>
+        <p class="mt-2 text-xs leading-relaxed text-white/40">Kabelů 40–80 cm pod zemí</p>
+      </div>
+      <div class="card spot reveal p-5 sm:p-6" style="--d:260ms">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-white/40">Dosah s uzemněním</p>
+        <p class="mt-4 font-display text-4xl tracking-tight text-white sm:text-5xl"><span data-count="20000">20 000</span><span class="ml-1 align-top text-xl text-copper-400">km</span></p>
+        <p class="mt-2 text-xs leading-relaxed text-white/40">Stejná energie v anténě</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="marquee relative mt-8 overflow-hidden border-y border-white/[0.06] bg-white/[0.015] py-3.5" aria-hidden="true">
+    <div class="marquee-track text-[11px] uppercase tracking-[0.26em] text-white/35">
+      <div class="flex shrink-0 items-center gap-8 pr-8">
+        <span>Dva stožáry · 150 m</span><span class="text-copper-400/60">✦</span>
+        <span>Protiváha · 9 000 m</span><span class="text-copper-400/60">✦</span>
+        <span>Telefunken · 5 kW</span><span class="text-copper-400/60">✦</span>
+        <span>Latour-Bethenot · 100 kW</span><span class="text-copper-400/60">✦</span>
+        <span>Dosah · 20 000 km</span><span class="text-copper-400/60">✦</span>
+        <span>Z Prahy telegrafickou linkou</span><span class="text-copper-400/60">✦</span>
+      </div>
+      <div class="flex shrink-0 items-center gap-8 pr-8">
+        <span>Dva stožáry · 150 m</span><span class="text-copper-400/60">✦</span>
+        <span>Protiváha · 9 000 m</span><span class="text-copper-400/60">✦</span>
+        <span>Telefunken · 5 kW</span><span class="text-copper-400/60">✦</span>
+        <span>Latour-Bethenot · 100 kW</span><span class="text-copper-400/60">✦</span>
+        <span>Dosah · 20 000 km</span><span class="text-copper-400/60">✦</span>
+        <span>Z Prahy telegrafickou linkou</span><span class="text-copper-400/60">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HISTORIE ================= -->
+  <section id="historie" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="reveal max-w-2xl">
+      <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-copper-300/80">
+        <span class="h-px w-8 bg-copper-400/50"></span>01 — Historie
+      </p>
+      <h2 class="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+        Proč právě Poděbrady?
+      </h2>
+      <p class="mt-5 text-base leading-relaxed text-white/55 sm:text-lg">
+        Rozhodla geologie, ne politika. Podloží u Poděbrad je velmi vlhké, a tedy
+        dobře vodivé — ideální pro uzemnění, bez něhož by stanice nedosáhla světového dosahu.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-12">
+      <article class="card spot reveal lg:col-span-7 p-7 sm:p-9">
+        <div class="flex items-start justify-between gap-6">
+          <div class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-copper-300">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21V8M8 21h8M9 11h6M7.5 21 12 8l4.5 13"/>
+              <path d="M8.5 8a3.5 3.5 0 1 1 7 0"/>
+            </svg>
+          </div>
+          <span class="font-display text-xs tracking-[0.2em] text-white/20">1922—1924</span>
+        </div>
+
+        <h3 class="mt-6 font-display text-2xl font-semibold text-white sm:text-3xl">Země jako součást antény</h3>
+        <p class="mt-4 text-[15px] leading-relaxed text-white/55">
+          Správné uzemnění je podmínkou dokonalého vysílání. Jen s malým zemním odporem
+          lze elektromagnetické vlny dokonale rozesílat do prostoru. Poděbradská stanice
+          proto vznikla na dobře vodivém podkladu, o němž si Petřín mohl nechat jen zdát.
+        </p>
+        <p class="mt-3 text-[15px] leading-relaxed text-white/55">
+          Tamější geologické poměry umožňovaly nejdokonalejší uzemnění, a tím zaručovaly
+          největší výkonnost stanice. Zatímco jinde se o ideálním zemním spojení jen snilo,
+          v Poděbradech se z něj stala stavební realita.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-2">
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/50">vlhké podloží</span>
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/50">nízký zemní odpor</span>
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/50">maximální výkon</span>
+        </div>
+      </article>
+
+      <article class="card spot reveal lg:col-span-5 p-7 sm:p-9" style="--d:120ms">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-white/40">Pokus v Nauenu</p>
+        <h3 class="mt-3 font-display text-xl font-semibold text-white sm:text-2xl">Stejná energie,<br>zásadně jiný dosah</h3>
+
+        <div class="mt-8 space-y-7">
+          <div>
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="text-sm text-white/65">S dokonalým uzemněním</span>
+              <span class="font-display text-sm text-copper-300">20 000 km</span>
+            </div>
+            <div class="mt-2.5 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+              <div class="bar-fill h-full rounded-full bg-gradient-to-r from-copper-400 to-copper-300" data-width="100%" style="--w:100%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="text-sm text-white/65">Bez spojení se zemí</span>
+              <span class="font-display text-sm text-white/40">100 km</span>
+            </div>
+            <div class="mt-2.5 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+              <div class="bar-fill h-full min-w-[5px] rounded-full bg-white/25" data-width="3%" style="--w:3%"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-8 border-t border-white/[0.07] pt-5 text-sm leading-relaxed text-white/45">
+          V Nauenu zjistili, že energie v anténě, která při dobrém uzemnění umožní
+          dorozumění na největší možnou vzdálenost na světě, postačí při odpojení
+          od země sotva na sto kilometrů.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TECHNIKA ================= -->
+  <section id="technika" class="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="reveal flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-copper-300/80">
+          <span class="h-px w-8 bg-copper-400/50"></span>02 — Technika
+        </p>
+        <h2 class="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+          Ocel, měď a geometrie
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-white/55 sm:text-lg">
+          Každý metr konstrukce měl svůj důvod. Stožáry nesly anténu, protiváha
+          uzavírala obvod a strojovna dávala stanici energii.
+        </p>
+      </div>
+      <span class="hidden rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-display text-xs tracking-[0.18em] text-white/35 sm:inline-block">RADIO-PODĚBRADY / 1923</span>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-12">
+      <!-- Stožáry -->
+      <article class="card spot reveal lg:col-span-4 p-7">
+        <div class="flex items-center justify-between">
+          <span class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-copper-300">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M12 21 8 3M12 21l4-18M9 15h6M8.6 10h6.8"/>
+            </svg>
+          </span>
+          <span class="font-display text-xs tracking-[0.2em] text-white/20">01</span>
+        </div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-white">Stožáry</h3>
+        <p class="mt-4 font-display text-4xl tracking-tight text-copper-300">150 <span class="text-lg text-white/45">m</span></p>
+        <p class="mt-3 text-sm leading-relaxed text-white/50">
+          Dva štíhlé ocelové stožáry ční nad rovinu a jsou viditelné z několika kilometrů.
+          Každý z nich měří 150 metrů — dvaapůlkrát více než pražská Petřínská rozhledna.
+        </p>
+      </article>
+
+      <!-- Anténa -->
+      <article class="card spot reveal lg:col-span-8 p-7" style="--d:100ms">
+        <div class="grid gap-6 sm:grid-cols-2 sm:items-start">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-copper-300">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 20 12 5l9.5 15M6.5 20 12 11l5.5 9"/>
+                </svg>
+              </span>
+              <span class="font-display text-xs tracking-[0.2em] text-white/20">02</span>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-semibold text-white">Střechovitá anténa</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/50">
+              Z výšky 110 metrů se anténa rozbíhá k postranním sloupům vysokým 18 metrů.
+              Závěs je prověšen o 40 metrů — na každé straně stojí dvanáct sloupů.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-white/[0.07] bg-ink-900/40 p-4">
+            <svg viewBox="0 0 240 150" class="w-full" role="img" aria-label="Schéma střechovité antény">
+              <defs>
+                <linearGradient id="dg" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#a85f38"/>
+                  <stop offset=".5" stop-color="#f2c39c"/>
+                  <stop offset="1" stop-color="#a85f38"/>
+                </linearGradient>
+              </defs>
+              <g stroke="url(#dg)" stroke-width="1.4" fill="none" stroke-linecap="round">
+                <path d="M18 132 V116"/>
+                <path d="M222 132 V116"/>
+                <path d="M18 116 L84 42"/>
+                <path d="M84 42 Q120 76 156 42"/>
+                <path d="M156 42 L222 116"/>
+                <path d="M84 42 V132M156 42 V132" stroke-opacity=".4"/>
+                <path d="M84 42 L96 132M96 42 L108 132M108 42 L120 132M120 42 L132 132M132 42 L144 132M144 42 L156 132" stroke-opacity=".18"/>
+              </g>
+              <g stroke="rgba(255,255,255,.14)" stroke-width="1">
+                <line x1="10" y1="132" x2="230" y2="132"/>
+                <line x1="84" y1="34" x2="84" y2="46" stroke="#f7dcc4"/>
+                <line x1="156" y1="34" x2="156" y2="46" stroke="#f7dcc4"/>
+              </g>
+              <circle cx="84" cy="38" r="2.4" fill="#f7dcc4"/>
+              <circle cx="156" cy="38" r="2.4" fill="#f7dcc4"/>
+              <circle cx="120" cy="59" r="2" fill="#f7dcc4"/>
+              <g fill="rgba(255,255,255,.35)" font-family="Inter, sans-serif" font-size="8" letter-spacing=".8">
+                <text x="168" y="30">110 m</text>
+                <text x="168" y="124">18 m</text>
+                <text x="112" y="146" text-anchor="middle">12 sloupů na každé straně</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-3 gap-3 border-t border-white/[0.07] pt-5">
+          <div>
+            <p class="font-display text-lg text-white">110 m</p>
+            <p class="text-[11px] uppercase tracking-widest text-white/35">výška závěsu</p>
+          </div>
+          <div>
+            <p class="font-display text-lg text-white">40 m</p>
+            <p class="text-[11px] uppercase tracking-widest text-white/35">prověšení</p>
+          </div>
+          <div>
+            <p class="font-display text-lg text-white">12 + 12</p>
+            <p class="text-[11px] uppercase tracking-widest text-white/35">postranních sloupů</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Protiváha -->
+      <article class="card spot reveal lg:col-span-7 p-7" style="--d:80ms">
+        <div class="flex items-center justify-between">
+          <span class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-copper-300">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M3 15c3-4 6 4 9 0s6 4 9 0M3 20c3-4 6 4 9 0s6 4 9 0"/>
+              <path d="M12 3v7M9 6l3-3 3 3"/>
+            </svg>
+          </span>
+          <span class="font-display text-xs tracking-[0.2em] text-white/20">03</span>
+        </div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-white">Zemní protiváha</h3>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
+          Pod zemí leží síť měděných kabelů o celkové délce 9 000 metrů, uložená
+          40–80 cm hluboko. V půdorysu tvoří jakýsi průmět antény — v zemi tak
+          vzniká její zrcadlový obraz.
+        </p>
+        <div class="mt-7 grid grid-cols-3 gap-3">
+          <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3">
+            <p class="font-display text-lg text-copper-200">9 000 m</p>
+            <p class="mt-1 text-[10px] uppercase tracking-widest text-white/35">mědi</p>
+          </div>
+          <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3">
+            <p class="font-display text-lg text-copper-200">40–80 cm</p>
+            <p class="mt-1 text-[10px] uppercase tracking-widest text-white/35">hloubka</p>
+          </div>
+          <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3">
+            <p class="font-display text-lg text-copper-200">1 : 1</p>
+            <p class="mt-1 text-[10px] uppercase tracking-widest text-white/35">průmět antény</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Napájení -->
+      <article class="card spot reveal lg:col-span-5 p-7" style="--d:160ms">
+        <div class="flex items-center justify-between">
+          <span class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-copper-300">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>
+            </svg>
+          </span>
+          <span class="font-display text-xs tracking-[0.2em] text-white/20">04</span>
+        </div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-white">Vlastní elektrárna</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/50">
+          Stanice byla vyzbrojena záložní elektrárnou pro případ poruchy Středočeské
+          hydroelektrárny, která ji normálně napájela. Pohonné elektrické stroje
+          dodala firma F. Křižík a spol.
+        </p>
+        <div class="mt-6 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-signal/70">
+          <span class="h-1.5 w-1.5 rounded-full bg-signal/80"></span>
+          Záloha pro případ výpadku
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= VYSÍLAČE ================= -->
+  <section id="vysilace" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="reveal max-w-2xl">
+      <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-copper-300/80">
+        <span class="h-px w-8 bg-copper-400/50"></span>03 — Vysílače
+      </p>
+      <h2 class="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+        Dvě stanice, jeden éter
+      </h2>
+      <p class="mt-5 text-base leading-relaxed text-white/55 sm:text-lg">
+        Poděbrady nezačínaly ve velkém. Nejprve přišla malá stanice v provizorním
+        baráku, velkolepý systém pro zaoceánský provoz se rodil vedle ní.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-2">
+      <!-- Malá stanice -->
+      <article class="card spot reveal relative overflow-hidden p-7 sm:p-9">
+        <div class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-signal/10 blur-3xl" aria-hidden="true"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-signal/25 bg-signal/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-signal">
+            <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>V provozu od ledna 1923
+          </span>
+          <span class="font-display text-xs tracking-[0.2em] text-white/20">05</span>
+        </div>
+        <h3 class="mt-7 font-display text-3xl font-semibold text-white sm:text-4xl">Malá stanice <span class="text-copper-300">5 kW</span></h3>
+        <p class="mt-4 text-[15px] leading-relaxed text-white/55">
+          Systém Telefunken, zatím jen v provizorní budově. Radiotelegraficky se
+          dorozumívá se všemi evropskými stanicemi; telefonie je po novém zařízení
+          plně uspokojivá.
+        </p>
+        <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/[0.07] pt-6 text-sm">
+          <div><dt class="text-white/35">Systém</dt><dd class="mt-1 text-white/80">Telefunken</dd></div>
+          <div><dt class="text-white/35">Výkon</dt><dd class="mt-1 text-white/80">5 kW</dd></div>
+          <div><dt class="text-white/35">Umístění</dt><dd class="mt-1 text-white/80">Provizorní barák</dd></div>
+          <div><dt class="text-white/35">Dosah</dt><dd class="mt-1 text-white/80">Evropa</dd></div>
+          <div class="col-span-2"><dt class="text-white/35">V provozu</dt><dd class="mt-1 text-white/80">od ledna 1923</dd></div>
+        </dl>
+      </article>
+
+      <!-- Velká stanice -->
+      <article class="card spot reveal relative overflow-hidden p-7 sm:p-9" style="--d:120ms">
+        <div class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-copper-500/10 blur-3xl" aria-hidden="true"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-copper-400/25 bg-copper-400/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-copper-200">
+            <span class="h-1.5 w-1.5 rounded-full bg-copper-400"></span>Ve stavbě · dokončení 1924
+          </span>
+          <span class="font-display text-xs tracking-[0.2em] text-white/20">06</span>
+        </div>
+        <h3 class="mt-7 font-display text-3xl font-semibold text-white sm:text-4xl">Velká stanice <span class="text-copper-300">100 kW</span></h3>
+        <p class="mt-4 text-[15px] leading-relaxed text-white/55">
+          Francouzský systém Latour-Bethenot se dvěma alternátory po 50 kW.
+          Bude sloužit zaoceánskému provozu a dokončena má být počátkem roku 1924.
+        </p>
+        <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/[0.07] pt-6 text-sm">
+          <div><dt class="text-white/35">Systém</dt><dd class="mt-1 text-white/80">Latour-Bethenot</dd></div>
+          <div><dt class="text-white/35">Výkon</dt><dd class="mt-1 text-white/80">100 kW</dd></div>
+          <div><dt class="text-white/35">Alternátory</dt><dd class="mt-1 text-white/80">2 × 50 kW</dd></div>
+          <div><dt class="text-white/35">Určení</dt><dd class="mt-1 text-white/80">Zaoceánský provoz</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <!-- Timeline -->
+    <div class="reveal mt-5 rounded-3xl border border-white/[0.08] bg-gradient-to-br from-white/[0.05] to-transparent p-7 sm:p-9">
+      <p class="text-[11px] uppercase tracking-[0.24em] text-white/40">Harmonogram</p>
+      <div class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
+        <div class="absolute left-1.5 top-2 hidden h-px w-full bg-gradient-to-r from-copper-400/50 via-white/15 to-transparent md:block" aria-hidden="true"></div>
+        <div class="relative pl-6 md:pl-0 md:pt-6">
+          <span class="absolute left-0 top-1.5 h-3 w-3 rounded-full border border-copper-300/60 bg-ink-900 shadow-[0_0_0_4px_rgba(232,168,120,.1)] md:left-0 md:top-0"></span>
+          <p class="font-display text-sm tracking-[0.12em] text-copper-300">LEDEN 1923</p>
+          <p class="mt-2 text-sm leading-relaxed text-white/50">Malá 5kW stanice odevzdána do provozu. Dorozumívá se se všemi evropskými stanicemi.</p>
+        </div>
+        <div class="relative pl-6 md:pl-6 md:pt-6">
+          <span class="absolute left-0 top-1.5 h-3 w-3 rounded-full border border-white/25 bg-ink-900 md:left-6 md:top-0"></span>
+          <p class="font-display text-sm tracking-[0.12em] text-white/70">BĚHEM ROKU 1923</p>
+          <p class="mt-2 text-sm leading-relaxed text-white/50">Stavba strojovny pro obě stanice finišuje. Telefonie je po novém zařízení spolehlivá.</p>
+        </div>
+        <div class="relative pl-6 md:pl-6 md:pt-6">
+          <span class="absolute left-0 top-1.5 h-3 w-3 rounded-full border border-white/25 bg-ink-900 md:left-6 md:top-0"></span>
+          <p class="font-display text-sm tracking-[0.12em] text-white/70">POČÁTEK 1924</p>
+          <p class="mt-2 text-sm leading-relaxed text-white/50">Dokončení 100kW stanice Latour-Bethenot pro dálkový a zaoceánský provoz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TELEGRAF ================= -->
+  <section class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16">
+    <div class="card spot reveal grid gap-8 p-7 sm:p-9 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-copper-300/80">
+          <span class="h-px w-8 bg-copper-400/50"></span>04 — Spojení
+        </p>
+        <h2 class="mt-4 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">Z Prahy přímo do éteru</h2>
+        <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-white/55">
+          Telegramy se neodesílají z Poděbrad. Z Prahy je sem přivádí zvláštní
+          telegrafická linka, která přenáší impulsy Morseova vysílače. Stanice je
+          pak vyzáří do prostoru — klíč tak ležel v hlavním městě, anténa na venkově.
+        </p>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-white/[0.08] bg-ink-900/50 p-6">
+          <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-white/35">
+            <span>Praha</span>
+            <span>Poděbrady</span>
+          </div>
+          <div class="signal-track mt-4"></div>
+          <div class="mt-5 flex flex-wrap items-center gap-2" aria-hidden="true">
+            <span class="h-1.5 w-7 rounded-full bg-copper-400/80"></span>
+            <span class="h-1.5 w-2 rounded-full bg-copper-400/40"></span>
+            <span class="h-1.5 w-7 rounded-full bg-copper-400/80"></span>
+            <span class="h-1.5 w-7 rounded-full bg-copper-400/60"></span>
+            <span class="h-[3px] w-2 rounded-full bg-copper-400/30"></span>
+            <span class="h-1.5 w-2 rounded-full bg-copper-400/40"></span>
+            <span class="h-1.5 w-7 rounded-full bg-copper-400/70"></span>
+            <span class="h-[3px] w-2 rounded-full bg-copper-400/30"></span>
+            <span class="h-1.5 w-2 rounded-full bg-copper-400/40"></span>
+            <span class="h-1.5 w-7 rounded-full bg-copper-400/80"></span>
+          </div>
+          <p class="mt-5 text-xs leading-relaxed text-white/35">Morseův klíč · telegrafická linka · vysílač</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DODAVATELÉ ================= -->
+  <section class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16">
+    <div class="reveal">
+      <p class="text-[11px] uppercase tracking-[0.24em] text-white/40">Dodavatelé a zázemí</p>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="card spot reveal p-6">
+        <p class="font-display text-base text-white">Telefunken</p>
+        <p class="mt-2 text-sm leading-relaxed text-white/45">Malá vysílací stanice o výkonu 5 kW.</p>
+      </div>
+      <div class="card spot reveal p-6" style="--d:80ms">
+        <p class="font-display text-base text-white">Société française radio-électrique</p>
+        <p class="mt-2 text-sm leading-relaxed text-white/45">Velká stanice Latour-Bethenot, 100 kW.</p>
+      </div>
+      <div class="card spot reveal p-6" style="--d:160ms">
+        <p class="font-display text-base text-white">F. Křižík a spol.</p>
+        <p class="mt-2 text-sm leading-relaxed text-white/45">Elektrické pohonné stroje — česká práce na stavbě.</p>
+      </div>
+      <div class="card spot reveal p-6" style="--d:240ms">
+        <p class="font-display text-base text-white">Středočeská hydroelektrárna</p>
+        <p class="mt-2 text-sm leading-relaxed text-white/45">Hlavní zdroj proudu; zálohu kryla vlastní elektrárna.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ARCHIV ================= -->
+  <section id="archiv" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="reveal max-w-2xl">
+      <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-copper-300/80">
+        <span class="h-px w-8 bg-copper-400/50"></span>05 — Archiv
+      </p>
+      <h2 class="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+        Slova z roku 1923
+      </h2>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-12">
+      <!-- Citát -->
+      <div class="card spot reveal lg:col-span-7 flex flex-col justify-between p-7 sm:p-10">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" class="text-copper-400/30" aria-hidden="true">
+          <path d="M9.6 6C6.5 7.4 4.8 9.9 4.8 13.2c0 2.7 1.6 4.5 3.9 4.5 2 0 3.5-1.5 3.5-3.4 0-1.9-1.3-3.2-3.1-3.2-.4 0-.7 0-1 .1.4-1.4 1.6-2.6 3.2-3.4L9.6 6Zm9 0c-3.1 1.4-4.8 3.9-4.8 7.2 0 2.7 1.6 4.5 3.9 4.5 2 0 3.5-1.5 3.5-3.4 0-1.9-1.3-3.2-3.1-3.2-.4 0-.7 0-1 .1.4-1.4 1.6-2.6 3.2-3.4L18.6 6Z"/>
+        </svg>
+        <blockquote class="mt-8 font-display text-2xl font-medium leading-snug text-white/85 sm:text-3xl">
+          „Sto padesát metrů vysoko k nebesům třímá svá kovová dvě žezla, své dva stožáry,
+          na nichž jako obrovská pavučina visí jeho antena.“
+        </blockquote>
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
+          <p class="text-sm text-white/40">Radioamatér, č. 15, ročník I. — 1923 <span class="text-white/25">· přepis dobového textu</span></p>
+          <a href="http://www.ok1uu.com/radioamater/radioamater1922.htm" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-sm text-copper-300 transition hover:text-copper-200">
+            Archiv ročníků Radioamatéra
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+              <path d="M7 17 17 7M8 7h9v9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Zdroj -->
+      <div class="card spot reveal lg:col-span-5 p-7 sm:p-9" style="--d:120ms">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-white/40">Fotografie z archivu</p>
+          <span class="font-display text-xs tracking-[0.2em] text-white/20">07</span>
+        </div>
+        <p class="mt-5 text-sm leading-relaxed text-white/55">
+          Pohled z jednoho stožáru (z výšky 25 m) na druhý, 150 m vysoký, a na
+          rozestavěnou budovu. Snímek vznikl při kladení protiváhy — sítě měděných
+          kabelů o délce 9 000 m, uložených 40 cm pod povrchem země.
+        </p>
+        <p class="mt-4 text-sm leading-relaxed text-white/40">
+          Článek je zveřejněn s laskavým svolením OK1UU, dříve OK1VVW, který má
+          celý první ročník Radioamatéra naskenovaný na svých stránkách.
+        </p>
+        <div class="mt-7 space-y-2.5 border-t border-white/[0.08] pt-5">
+          <a href="http://www.radiosvet.wz.cz/#historie" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-4 rounded-lg text-sm text-white/60 transition hover:text-copper-300">
+            <span>Radiosvět — historie</span>
+            <span class="text-white/25 transition group-hover:translate-x-0.5 group-hover:text-copper-300">→</span>
+          </a>
+          <a href="http://www.ok1uu.com/" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-4 rounded-lg text-sm text-white/60 transition hover:text-copper-300">
+            <span>OK1UU — archiv Radioamatéra</span>
+            <span class="text-white/25 transition group-hover:translate-x-0.5 group-hover:text-copper-300">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-white/[0.06]">
+  <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
+    <div class="flex items-center gap-3">
+      <span class="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-copper-300">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+          <path d="M6.5 17.5a7.8 7.8 0 0 1 0-11M17.5 6.5a7.8 7.8 0 0 1 0 11M3.4 20.6a12.2 12.2 0 0 1 0-17.2M20.6 3.4a12.2 12.2 0 0 1 0 17.2"/>
+        </svg>
+      </span>
+      <div>
+        <p class="font-display text-xs uppercase tracking-[0.2em] text-white/70">Rádiovky Poděbrady</p>
+        <p class="mt-1 text-[11px] text-white/30">Pocta prvorepublikové radiotelegrafii</p>
+      </div>
+    </div>
+
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/40" aria-label="Patička">
+      <a href="#historie" class="transition hover:text-copper-300">Historie</a>
+      <a href="#technika" class="transition hover:text-copper-300">Technika</a>
+      <a href="#vysilace" class="transition hover:text-copper-300">Vysílače</a>
+      <a href="#archiv" class="transition hover:text-copper-300">Archiv</a>
+      <a href="#top" class="transition hover:text-copper-300">Nahoru ↑</a>
+    </nav>
+
+    <p class="text-[11px] leading-relaxed text-white/25 md:max-w-[260px] md:text-right">
+      Texty vycházejí z článku časopisu Radioamatér (1923). Historické údaje jsou
+      uváděny tak, jak je zachytil dobový tisk.
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Header
+  const header = document.getElementById('site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
+    });
+    mobileMenu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Otevřít menu');
+      });
+    });
+  }
+
+  // Reveal on scroll
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  }
+
+  // Counters
+  const nf = new Intl.NumberFormat('cs-CZ');
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const target = parseFloat(el.dataset.count);
+    el.textContent = nf.format(target);
+
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    const run = () => {
+      const duration = 1500;
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = nf.format(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          counterObserver.unobserve(el);
+          run();
+        }
+      });
+    }, { threshold: 0.6 });
+    counterObserver.observe(el);
+  });
+
+  // Bars
+  document.querySelectorAll('.bar-fill').forEach((bar) => {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      bar.classList.add('animate');
+      return;
+    }
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          bar.classList.add('animate');
+          barObserver.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.5 });
+    barObserver.observe(bar);
+  });
+
+  // Cursor spotlight
+  document.querySelectorAll('.spot').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (event.clientY - rect.top) + 'px');
+    });
+  });
+</script>
+</body>
+</html>

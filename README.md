@@ -14,12 +14,14 @@ z časopisu *Radioamatér* (č. 15, ročník 1, 1923).
 
 ## Technologie
 
-- jediný soubor `index.html` (HTML, vlastní CSS, minimum JS),
-- bez Tailwindu a dalších skriptů z CDN, jen písma z Google Fonts
-  (Fraunces, Source Serif 4, IBM Plex Mono),
-- dobový redakční vzhled ve stylu časopisu z roku 1923: papírový podklad,
-  patkové písmo, technické nákresy stožárů a antény v SVG, tabulky parametrů,
-- responzivní pro mobil i počítač, animace s ohledem na `prefers-reduced-motion`.
+- jediný soubor `index.html` (HTML, vlastní CSS, pár řádků JS),
+- bez knihoven a skriptů z CDN, jen písma z Google Fonts (Archivo, Literata),
+- vzhled modráku, tedy inženýrského výkresu z doby stavby: nárys antény v měřítku
+  podle rozměrů z článku, půdorys protiváhy, razítko výkresu,
+- akcent v barvě měděnky (zoxidované mědi, jako protiváha ve vlhké zemi),
+- jediná animace: výkres se při načtení jednou narýsuje; při omezení pohybu
+  (`prefers-reduced-motion`) se zobrazí rovnou hotový,
+- responzivní pro mobil i počítač.
 
 ## Nasazení
 

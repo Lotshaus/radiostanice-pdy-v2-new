@@ -3,7 +3,7 @@
 Jednostránkový moderní web o poděbradské radiotelegrafické stanici podle článku
 z časopisu *Radioamatér* (č. 15, ročník 1, 1923).
 
-**Web:** https://lotshaus.github.io/radiostanice-pdy/
+**Web:** https://lotshaus.github.io/radiostanice-pdy-v2-new/
 
 ## Obsah stránky
 

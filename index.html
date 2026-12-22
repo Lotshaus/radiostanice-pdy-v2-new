@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rádiovky Poděbrady, 1923: sto padesát metrů k nebesům</title>
-<meta name="description" content="Největší vysílací stanice první republiky: dva 150metrové stožáry, 9 000 metrů měděné protiváhy a plán na zaoceánské spojení. Podle článku z časopisu Radioamatér (1923).">
+<title>Rádiovky Poděbrady: vysílací stanice z roku 1923</title>
+<meta name="description" content="Největší vysílací stanice první republiky: dva 150metrové stožáry, 9 000 metrů měděné protiváhy a přímé spojení s New Yorkem. Podle dobových článků z let 1923 a 1931.">
 <meta name="theme-color" content="#173a63">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23173a63'/%3E%3Cpath d='M9 28 11 4l2 24M19 28l2-24 2 24M11 9q5 7 10 0' fill='none' stroke='%23dfe8f1' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..600&family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --blue: #173a63;
@@ -29,7 +29,7 @@
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.72 var(--text); font-feature-settings: "kern", "onum"; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.75rem var(--text); font-feature-settings: "kern", "onum"; }
   h1, h2, h3, p, dl, dd, ol, ul, figure, blockquote, table { margin: 0; padding: 0; }
   a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -39,10 +39,10 @@
 
   /* ---------- Typography ---------- */
   h1, h2, h3, .display { font-family: var(--display); font-feature-settings: "lnum", "tnum"; }
-  h2 { font-size: clamp(2.2rem, 5.2vw, 3.7rem); font-weight: 820; font-stretch: 72%; line-height: .98; letter-spacing: -.01em; max-width: 16ch; }
-  h3 { font-size: 1.35rem; font-weight: 700; font-stretch: 85%; line-height: 1.2; margin-bottom: .5rem; }
-  .lead { font-size: 1.32rem; line-height: 1.55; max-width: var(--measure); margin-top: 1.2rem; }
-  p + p { margin-top: 1em; }
+  h2 { font-size: clamp(2.2rem, 5.2vw, 3.7rem); font-weight: 500; font-stretch: 75%; line-height: 1.04; letter-spacing: -.015em; max-width: 20ch; text-wrap: balance; }
+  h3 { font-size: 1.375rem; font-weight: 600; font-stretch: 85%; line-height: 1.75rem; margin-bottom: .5rem; }
+  .lead { font-size: 1.375rem; line-height: 2.125rem; max-width: var(--measure); margin-top: 1.25rem; text-wrap: pretty; }
+  p + p { margin-top: 1rem; }
 
   /* ---------- Blueprint surfaces ---------- */
   .sheet { background: var(--blue); color: var(--line); position: relative; }
@@ -52,6 +52,7 @@
   .s.thin { stroke-width: 1; }
   .s.hair { stroke-width: .6; opacity: .7; }
   .s.dim { stroke-width: .8; opacity: .8; }
+  .s.guy { stroke-width: .7; opacity: .38; }
   .s.dash { stroke-dasharray: 4 5; }
   .dims text { font-family: var(--display); font-stretch: 80%; font-size: 15px; fill: currentColor; }
   .fill rect { fill: currentColor; }
@@ -59,27 +60,27 @@
   /* ---------- Hero ---------- */
   .hero { padding: 2rem var(--gutter) 2.5rem; overflow: hidden; }
   .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; flex-wrap: wrap; position: relative; }
-  .top .name { font-family: var(--display); font-weight: 700; font-stretch: 85%; text-decoration: none; font-size: 1.05rem; }
+  .top .name { font-family: var(--display); font-weight: 600; font-stretch: 85%; text-decoration: none; font-size: 1.0625rem; }
   .top nav { display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: var(--display); font-stretch: 85%; }
   .top nav a { text-decoration: none; color: var(--line-soft); }
   .top nav a:hover { color: var(--line); text-decoration: underline; }
 
   .intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; margin-top: clamp(2.5rem, 7vw, 5rem); position: relative; }
-  h1 { font-size: clamp(3.6rem, 11.5vw, 9.5rem); font-weight: 900; font-stretch: 62%; line-height: .84; letter-spacing: -.005em; text-transform: none; }
-  .tagline { font-family: var(--text); font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; margin-bottom: 1rem; }
+  h1 { font-size: clamp(5.5rem, 11.5vw, 9.5rem); font-weight: 500; font-stretch: 62%; line-height: .92; letter-spacing: -.02em; }
+  .tagline { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.3; margin-bottom: 1rem; }
   .intro p.lede { color: var(--line-soft); max-width: 32rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
-  .btn { font-family: var(--display); font-weight: 700; font-stretch: 85%; text-decoration: none; padding: .7rem 1.1rem; border: 1.5px solid var(--line); transition: background-color .15s, color .15s; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 3rem; font-family: var(--display); font-weight: 600; font-stretch: 85%; text-decoration: none; padding: 0 1.25rem; border: 1px solid var(--line); transition: background-color .15s cubic-bezier(.22, 1, .36, 1), color .15s cubic-bezier(.22, 1, .36, 1), border-color .15s cubic-bezier(.22, 1, .36, 1); }
   .btn.primary { background: var(--line); color: var(--blue); }
   .btn:hover { background: var(--verdigris-light); border-color: var(--verdigris-light); color: var(--blue-deep); }
 
   .drawing { position: relative; margin-top: clamp(1.5rem, 4vw, 3rem); }
   .drawing .cu { stroke: var(--verdigris-light); }
   .drawing .dims .cu-t { fill: var(--verdigris-light); }
-  .titleblock { margin: 1rem 0 0 auto; border: 1px solid var(--line-soft); font-family: var(--display); font-stretch: 85%; font-size: .86rem; line-height: 1.35; border-collapse: collapse; background: var(--blue); }
-  .titleblock th, .titleblock td { text-align: left; padding: .45rem .7rem; border: 1px solid var(--line-soft); vertical-align: top; }
+  .titleblock { margin: 1rem 0 0 auto; border: 1px solid var(--line-soft); font-family: var(--display); font-stretch: 85%; font-size: .875rem; line-height: 1.25rem; border-collapse: collapse; background: var(--blue); }
+  .titleblock th, .titleblock td { text-align: left; padding: .5rem .75rem; border: 1px solid var(--line-soft); vertical-align: top; }
   .titleblock th { font-weight: 400; color: var(--line-soft); white-space: nowrap; }
-  .titleblock td { font-weight: 600; max-width: 17rem; }
+  .titleblock td { font-weight: 500; max-width: 17rem; }
   .titleblock caption { position: absolute; left: -9999px; }
 
   /* Pen-plotter moment: the drawing is ruled once on load */
@@ -99,9 +100,9 @@
   .aside { font-size: 1rem; line-height: 1.6; color: var(--ink-soft); border-top: 2px solid var(--ink); padding-top: 1rem; }
   .aside h3 { color: var(--ink); font-size: 1.1rem; }
 
-  .reach { margin: 1.1rem 0; }
+  .reach { margin: 1rem 0; }
   .reach dt { font-family: var(--display); font-stretch: 85%; color: var(--ink); display: flex; justify-content: space-between; gap: 1rem; }
-  .reach dd { height: 10px; margin: .3rem 0 .9rem; background: var(--rule); }
+  .reach dd { height: 8px; margin: .25rem 0 1rem; background: var(--rule); }
   .reach dd span { display: block; height: 100%; min-width: 3px; background: var(--verdigris); }
 
   /* Technika on blueprint */
@@ -110,46 +111,46 @@
   .tech figure { margin-top: 2.5rem; max-width: 62rem; }
   .tech figure .cu { stroke: var(--verdigris-light); }
   .tech figure .cu-t { fill: var(--verdigris-light); }
-  .tech figcaption { margin-top: .8rem; font-size: 1rem; color: var(--line-soft); max-width: var(--measure); }
+  .tech figcaption { margin-top: 1rem; font-size: 1rem; color: var(--line-soft); max-width: var(--measure); }
   .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 6vw, 5rem); margin-top: 3.5rem; max-width: 62rem; }
-  .parts article { border-top: 1px solid var(--line-soft); padding-top: 1.2rem; }
-  .parts p { color: var(--line-soft); font-size: 1.05rem; }
-  .figs { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin-top: 1rem; font-family: var(--display); font-stretch: 85%; }
-  .figs div { display: flex; flex-direction: column-reverse; }
-  .figs dt { color: var(--line-soft); font-size: .9rem; }
-  .figs dd { font-size: 1.6rem; font-weight: 800; font-stretch: 72%; line-height: 1.1; }
+  .parts article { border-top: 1px solid var(--line-soft); padding-top: 1.25rem; }
+  .parts p { color: var(--line-soft); }
 
   /* Vysílače */
-  table.compare { width: 100%; max-width: 50rem; border-collapse: collapse; margin-top: 2.5rem; font-size: 1.02rem; }
-  .compare th, .compare td { text-align: left; vertical-align: top; padding: .7rem 1.2rem .7rem 0; border-bottom: 1px solid var(--rule); }
-  .compare thead th { font-family: var(--display); font-size: 1.35rem; font-weight: 800; font-stretch: 75%; border-bottom: 2px solid var(--ink); padding-bottom: .5rem; }
+  table.compare { width: 100%; max-width: 50rem; border-collapse: collapse; margin-top: 2.5rem; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: .75rem 1.25rem .75rem 0; border-bottom: 1px solid var(--rule); }
+  .compare thead th { font-family: var(--display); font-size: 1.375rem; font-weight: 600; font-stretch: 85%; border-bottom: 2px solid var(--ink); padding-bottom: .5rem; }
   .compare tbody th { font-weight: 400; color: var(--ink-soft); width: 24%; }
-  .compare .num { font-family: var(--display); font-weight: 800; font-stretch: 72%; font-size: 1.5rem; line-height: 1.1; }
+  .compare .num { font-family: var(--display); font-weight: 500; font-stretch: 75%; font-size: 1.75rem; line-height: 1.75rem; }
 
   .when { list-style: none; margin-top: 3rem; max-width: 46rem; }
   .when li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
-  .when time { font-family: var(--display); font-weight: 700; font-stretch: 85%; color: var(--verdigris); }
+  .when time { font-family: var(--display); font-weight: 600; font-stretch: 85%; color: var(--verdigris); }
 
   /* Spojení */
-  .route { margin-top: 1.5rem; color: var(--ink); }
-  .route text { font-family: var(--display); font-stretch: 85%; font-size: 15px; fill: currentColor; }
-  .route .key { font-weight: 700; font-size: 17px; }
-  .route .wave { stroke: var(--verdigris); }
+  .route { margin-top: 2.5rem; max-width: 62rem; }
+  .route .out { stroke: var(--verdigris); }
+  .route text { font-family: var(--display); font-stretch: 85%; font-size: 17px; fill: var(--ink-soft); }
+  .route .key { font-weight: 600; font-size: 20px; fill: var(--ink); }
+  .route .tip { fill: var(--ink); }
+  .route .tip.out { fill: var(--verdigris); stroke: none; }
+  .route + .cols { margin-top: 2rem; }
 
   .builders { margin-top: 1rem; }
-  .builders div { padding: .7rem 0; border-bottom: 1px solid var(--rule); }
-  .builders dt { font-family: var(--display); font-weight: 700; font-stretch: 85%; color: var(--ink); }
+  .builders div { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+  .builders dt { font-family: var(--display); font-weight: 600; font-stretch: 85%; color: var(--ink); }
 
   /* Archiv */
-  .quote blockquote { font-family: var(--text); font-style: italic; font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.28; max-width: 24em; text-indent: -.4em; }
-  .quote figcaption { margin-top: 1.2rem; color: var(--ink-soft); font-size: 1rem; }
+  .quote blockquote { font-size: clamp(1.5rem, 3.2vw, 2.375rem); line-height: 1.35; max-width: 24em; text-wrap: pretty; }
+  .quote figcaption { margin-top: 1.25rem; color: var(--ink-soft); font-size: 1rem; }
   .sources { list-style: none; margin-top: 1rem; }
-  .sources li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+  .sources li { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+  .sources span { display: block; font-size: .9375rem; line-height: 1.375rem; }
   .sources a { color: var(--verdigris); }
 
   footer { background: var(--blue-deep); color: var(--line-soft); padding: 2.5rem var(--gutter) 3rem; font-size: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; }
   footer p { max-width: var(--measure); }
-  footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; font-family: var(--display); font-stretch: 85%; }
+  footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-family: var(--display); font-stretch: 85%; }
   footer a { text-decoration: none; }
   footer a:hover { color: var(--line); text-decoration: underline; }
   footer :focus-visible { outline-color: var(--verdigris-light); }
@@ -157,18 +158,21 @@
   /* ---------- Responsive ---------- */
   @media (max-width: 880px) {
     .intro, .cols, .parts { grid-template-columns: minmax(0, 1fr); }
-    .titleblock { width: 100%; }
+    .titleblock { width: auto; margin: 1rem calc(var(--gutter) * .5) 0; }
+    .top nav { gap: .5rem .875rem; font-size: 1rem; }
     .titleblock td { max-width: none; }
-    .when li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+    .when li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   }
   @media (max-width: 560px) {
-    body { font-size: 1.06rem; }
-    .lead { font-size: 1.18rem; }
-    .compare th, .compare td { padding-right: .7rem; }
+    body { font-size: 1.0625rem; }
+    .lead { font-size: 1.1875rem; line-height: 1.875rem; }
+    .compare th, .compare td { padding-right: .75rem; }
     .compare tbody th { width: 30%; }
     .drawing { margin-inline: calc(var(--gutter) * -.5); }
     .dims text { font-size: 30px; }
     .dims text.side { display: none; }
+    .route text, .route .key { font-size: 30px; }
+    .route .sub { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -186,48 +190,49 @@
       <a href="#historie">Historie</a>
       <a href="#technika">Technika</a>
       <a href="#vysilace">Vysílače</a>
-      <a href="#archiv">Archiv</a>
+      <a href="#amerika">Amerika 1931</a>
+      <a href="#archiv">Zdroje</a>
     </nav>
   </div>
 
   <div class="intro">
-    <h1>Rádiovky Poděbrady</h1>
+    <h1>Rádiovky<br>Poděbrady</h1>
     <div>
-      <p class="tagline">Sto padesát metrů k nebesům.</p>
+      <p class="tagline">Sto padesát metrů vysoko k nebesům</p>
       <p class="lede">
-        Na poděbradské rovině vyrostla v roce 1923 největší vysílací stanice
-        mladé republiky. Dva ocelové stožáry, devět kilometrů měděné protiváhy
-        v zemi a plán, jak spojit Evropu s Amerikou.
+        V roce 1923 se u Poděbrad stavěla největší vysílací stanice republiky.
+        Měla dva stožáry, devět kilometrů měděných kabelů v zemi a úkol
+        dovolat se za oceán. O osm let později mluvila přímo s New Yorkem.
       </p>
       <div class="actions">
-        <a class="btn primary" href="#technika">Prohlédnout techniku stanice</a>
-        <a class="btn" href="#archiv">Číst dobový text</a>
+        <a class="btn primary" href="#technika">Prohlédnout techniku</a>
+        <a class="btn" href="#h-zdroje">Dobové zdroje</a>
       </div>
     </div>
   </div>
 
   <div class="drawing">
     <svg id="plot" viewBox="0 0 1000 540" role="img" aria-labelledby="plot-title">
-      <title id="plot-title">Nárys antény: dva stožáry vysoké 150 metrů, mezi nimi ve výšce 110 metrů zavěšený hřeben prověšený o 40 metrů, z něj vějíř drátů ke dvanácti sloupům vysokým 18 metrů. Pod zemí měděná protiváha.</title>
+      <title id="plot-title">Nárys antény: dva stožáry vysoké 150 metrů, mezi nimi ve výšce 110 metrů zavěšený hřeben prověšený o 40 metrů, z něj vějíř drátů ke dvanácti sloupům vysokým 18 metrů. Pod zemí měděná protiváha.</title>
 <path class="s" d="M20 470H980"/>
 <path class="s hair" d="M28 470l-8 10M44 470l-8 10M60 470l-8 10M76 470l-8 10M92 470l-8 10M108 470l-8 10M124 470l-8 10M140 470l-8 10M156 470l-8 10M172 470l-8 10M188 470l-8 10M204 470l-8 10M220 470l-8 10M236 470l-8 10M252 470l-8 10M268 470l-8 10M284 470l-8 10M300 470l-8 10M316 470l-8 10M332 470l-8 10M348 470l-8 10M364 470l-8 10M380 470l-8 10M396 470l-8 10M412 470l-8 10M428 470l-8 10M444 470l-8 10M460 470l-8 10M476 470l-8 10M492 470l-8 10M508 470l-8 10M524 470l-8 10M540 470l-8 10M556 470l-8 10M572 470l-8 10M588 470l-8 10M604 470l-8 10M620 470l-8 10M636 470l-8 10M652 470l-8 10M668 470l-8 10M684 470l-8 10M700 470l-8 10M716 470l-8 10M732 470l-8 10M748 470l-8 10M764 470l-8 10M780 470l-8 10M796 470l-8 10M812 470l-8 10M828 470l-8 10M844 470l-8 10M860 470l-8 10M876 470l-8 10M892 470l-8 10M908 470l-8 10M924 470l-8 10M940 470l-8 10M956 470l-8 10M972 470l-8 10"/>
-<path class="s" d="M321 470L328.4 80L330 72L331.6 80L339 470"/>
-<path class="s thin" d="M321.5 446H338.5M321.9 422H338.1M322.4 398H337.6M322.8 374H337.2M323.3 350H336.7M323.7 326H336.3M324.2 302H335.8M324.6 278H335.4M325.1 254H334.9M325.6 230H334.4M326 206H334M326.5 182H333.5M326.9 158H333.1M327.4 134H332.6M327.8 110H332.2"/>
-<path class="s hair" d="M321 470L338.5 446M338.5 446L321.9 422M321.9 422L337.6 398M337.6 398L322.8 374M322.8 374L336.7 350M336.7 350L323.7 326M323.7 326L335.8 302M335.8 302L324.6 278M324.6 278L334.9 254M334.9 254L325.6 230M325.6 230L334 206M334 206L326.5 182M326.5 182L333.1 158M333.1 158L327.4 134M327.4 134L332.2 110"/>
-<path class="s" d="M661 470L668.4 80L670 72L671.6 80L679 470"/>
-<path class="s thin" d="M661.5 446H678.5M661.9 422H678.1M662.4 398H677.6M662.8 374H677.2M663.3 350H676.7M663.7 326H676.3M664.2 302H675.8M664.6 278H675.4M665.1 254H674.9M665.6 230H674.4M666 206H674M666.5 182H673.5M666.9 158H673.1M667.4 134H672.6M667.8 110H672.2"/>
-<path class="s hair" d="M661 470L678.5 446M678.5 446L661.9 422M661.9 422L677.6 398M677.6 398L662.8 374M662.8 374L676.7 350M676.7 350L663.7 326M663.7 326L675.8 302M675.8 302L664.6 278M664.6 278L674.9 254M674.9 254L665.6 230M665.6 230L674 206M674 206L666.5 182M666.5 182L673.1 158M673.1 158L667.4 134M667.4 134L672.2 110"/>
+<path class="s" d="M330 470L325.5 456V80H334.5V456L330 470"/>
+<path class="s hair" d="M325.5 456L334.5 444L325.5 432L334.5 420L325.5 408L334.5 396L325.5 384L334.5 372L325.5 360L334.5 348L325.5 336L334.5 324L325.5 312L334.5 300L325.5 288L334.5 276L325.5 264L334.5 252L325.5 240L334.5 228L325.5 216L334.5 204L325.5 192L334.5 180L325.5 168L334.5 156L325.5 144L334.5 132L325.5 120L334.5 108L325.5 96L334.5 84"/>
+<path class="s guy" d="M325.5 106L180 470M334.5 106L480 470M325.5 275L235 470M334.5 275L425 470"/>
+<path class="s" d="M670 470L665.5 456V80H674.5V456L670 470"/>
+<path class="s hair" d="M665.5 456L674.5 444L665.5 432L674.5 420L665.5 408L674.5 396L665.5 384L674.5 372L665.5 360L674.5 348L665.5 336L674.5 324L665.5 312L674.5 300L665.5 288L674.5 276L665.5 264L674.5 252L665.5 240L674.5 228L665.5 216L674.5 204L665.5 192L674.5 180L665.5 168L674.5 156L665.5 144L674.5 132L665.5 120L674.5 108L665.5 96L674.5 84"/>
+<path class="s guy" d="M665.5 106L520 470M674.5 106L820 470M665.5 275L575 470M674.5 275L765 470"/>
 <path class="s cu" d="M330 184Q500 392 670 184"/>
 <path class="s thin" d="M200 470V423.2M195 423.2h10M254.5 470V423.2M249.5 423.2h10M309.1 470V423.2M304.1 423.2h10M363.6 470V423.2M358.6 423.2h10M418.2 470V423.2M413.2 423.2h10M472.7 470V423.2M467.7 423.2h10M527.3 470V423.2M522.3 423.2h10M581.8 470V423.2M576.8 423.2h10M636.4 470V423.2M631.4 423.2h10M690.9 470V423.2M685.9 423.2h10M745.5 470V423.2M740.5 423.2h10M800 470V423.2M795 423.2h10"/>
 <path class="s cu thin" d="M200 423.2L330 184M254.5 423.2L330 184M309.1 423.2L330 184M363.6 423.2L363.6 221.1M418.2 423.2L418.2 263.9M472.7 423.2L472.7 285.3M527.3 423.2L527.3 285.3M581.8 423.2L581.8 263.9M636.4 423.2L636.4 221.1M690.9 423.2L670 184M745.5 423.2L670 184M800 423.2L670 184"/>
 <path class="s cu dash" d="M150 496H850M200 488V504M254.5 488V504M309.1 488V504M363.6 488V504M418.2 488V504M472.7 488V504M527.3 488V504M581.8 488V504M636.4 488V504M690.9 488V504M745.5 488V504M800 488V504"/>
-<g class="dims"><path class="s dim hair" d="M682 80H946"/><path class="s dim" d="M940 80V470M934 80h12M934 470h12"/><text x="928" y="279" text-anchor="end">150 m</text><path class="s dim hair" d="M318 184H54"/><path class="s dim" d="M60 184V470M54 184h12M54 470h12"/><text x="72" y="331" text-anchor="start">110 m</text><path class="s dim" d="M500 184V288M494 184h12M494 288h12"/><text x="512" y="240" text-anchor="start">40 m</text><path class="s dim hair" d="M344 184H656"/><path class="s dim" d="M150 423.2V470M144 423.2h12M144 470h12"/><text x="138" y="450.6" text-anchor="end">18 m</text><text x="500" y="524" text-anchor="middle">protiváha 9 000 m mědi, 40–80 cm pod zemí</text><text x="330" y="62" text-anchor="middle">stožár A</text><text x="670" y="62" text-anchor="middle">stožár B</text><text x="814" y="415.2">12 sloupů</text></g>
+<g class="dims"><path class="s dim hair" d="M682 80H946"/><path class="s dim" d="M940 80V470M934 80h12M934 470h12"/><text x="928" y="279" text-anchor="end">150 m</text><path class="s dim hair" d="M318 184H54"/><path class="s dim" d="M60 184V470M54 184h12M54 470h12"/><text x="72" y="331" text-anchor="start">110 m</text><path class="s dim" d="M500 184V288M494 184h12M494 288h12"/><text x="512" y="240" text-anchor="start">40 m</text><path class="s dim hair" d="M344 184H656"/><path class="s dim" d="M150 423.2V470M144 423.2h12M144 470h12"/><text x="138" y="450.6" text-anchor="end">18 m</text><text x="500" y="524" text-anchor="middle">protiváha 9 000 m mědi, 40–80 cm pod zemí</text><text x="330" y="62" text-anchor="middle">stožár A</text><text x="670" y="62" text-anchor="middle">stožár B</text><text x="814" y="415.2">12 sloupů</text></g>
     </svg>
     <table class="titleblock">
       <caption>Popis výkresu</caption>
       <tr><th scope="row">Výkres</th><td>Radiotelegrafická stanice Poděbrady, nárys antény</td></tr>
       <tr><th scope="row">Podle</th><td>Radioamatér, č. 15, ročník I., 1923</td></tr>
-      <tr><th scope="row">Kóty</th><td>v metrech, hloubka protiváhy zvětšena</td></tr>
+      <tr><th scope="row">Kóty</th><td>v metrech, hloubka protiváhy zvětšena</td></tr>
     </table>
   </div>
 </header>
@@ -236,34 +241,33 @@
   <section class="chapter" id="historie" aria-labelledby="h-historie">
     <h2 id="h-historie">Proč právě Poděbrady?</h2>
     <p class="lead">
-      Rozhodla geologie, ne politika. Podloží u Poděbrad je velmi vlhké, a tedy
-      dobře vodivé. Ideální pro uzemnění, bez něhož by stanice nedosáhla světového dosahu.
+      Kvůli mokré půdě. Podloží u Poděbrad je velmi vlhké, a proto dobře vodivé,
+      a stanice bez dobrého uzemnění daleko nedosáhne.
     </p>
     <div class="cols">
       <div class="body">
         <h3>Země jako součást antény</h3>
         <p>
-          Správné uzemnění je podmínkou dokonalého vysílání. Jen s malým zemním odporem
+          Správné uzemnění je podmínkou dokonalého vysílání. Jen s malým zemním odporem
           lze elektromagnetické vlny dokonale rozesílat do prostoru. Poděbradská stanice
-          proto vznikla na dobře vodivém podkladu, o němž si Petřín mohl nechat jen zdát.
+          proto vznikla na podkladu, o němž si podle autora článku mohl Petřín nechat jen zdát.
         </p>
         <p>
-          Tamější geologické poměry umožňovaly nejdokonalejší uzemnění, a tím zaručovaly
-          největší výkonnost stanice. Zatímco jinde se o ideálním zemním spojení jen snilo,
-          v Poděbradech se z něj stala stavební realita.
+          Tamější geologické poměry umožňovaly nejdokonalejší uzemnění, a tím zaručovaly
+          největší výkonnost stanice.
         </p>
       </div>
       <aside class="aside" aria-labelledby="h-nauen">
-        <h3 id="h-nauen">Pokus v Nauenu</h3>
+        <h3 id="h-nauen">Pokus v Nauenu</h3>
         <p>
-          V Nauenu zjistili, že energie v anténě, která při dobrém uzemnění umožní
+          V Nauenu zjistili, že energie v anténě, která při dobrém uzemnění umožní
           dorozumění na největší možnou vzdálenost na světě, postačí při odpojení
           od země sotva na sto kilometrů.
         </p>
         <dl class="reach">
-          <dt><span>S uzemněním</span><span>20 000 km</span></dt>
+          <dt><span>S uzemněním</span><span>20 000 km</span></dt>
           <dd><span style="width:100%"></span></dd>
-          <dt><span>Bez uzemnění</span><span>100 km</span></dt>
+          <dt><span>Bez uzemnění</span><span>100 km</span></dt>
           <dd><span style="width:.5%"></span></dd>
         </dl>
         <p>Pruhy jsou ve stejném měřítku.</p>
@@ -272,24 +276,23 @@
   </section>
 
 <section class="sheet tech" id="technika" aria-labelledby="h-technika">
-  <h2 id="h-technika">Ocel, měď a geometrie</h2>
+  <h2 id="h-technika">Ocel, měď a geometrie</h2>
   <p class="lead">
-    Každý metr konstrukce měl svůj důvod. Stožáry nesly anténu, protiváha
-    uzavírala obvod a strojovna dávala stanici energii.
+    Stožáry držely anténu nahoře, měděná síť pod ní pomáhala vyzařovat
+    energii do prostoru.
   </p>
   <figure>
-    <svg viewBox="0 0 1000 320" role="img" aria-labelledby="plan-title">
-      <title id="plan-title">Půdorys: stožáry A a B uprostřed, po obou stranách řada dvanácti sloupů. Měděná protiváha v zemi opakuje tvar antény.</title>
+    <svg viewBox="190 36 760 248" role="img" aria-labelledby="plan-title">
+      <title id="plan-title">Půdorys: stožáry A a B uprostřed, po obou stranách řada dvanácti sloupů. Měděná protiváha v zemi opakuje tvar antény.</title>
 <path class="s cu dash" d="M200 50V270M254.5 50V270M309.1 50V270M363.6 50V270M418.2 50V270M472.7 50V270M527.3 50V270M581.8 50V270M636.4 50V270M690.9 50V270M745.5 50V270M800 50V270M200 160H800M200 50H800M200 270H800"/>
 <path class="s thin" d="M200 50L330 160M200 270L330 160M254.5 50L330 160M254.5 270L330 160M309.1 50L330 160M309.1 270L330 160M363.6 50L363.6 160M363.6 270L363.6 160M418.2 50L418.2 160M418.2 270L418.2 160M472.7 50L472.7 160M472.7 270L472.7 160M527.3 50L527.3 160M527.3 270L527.3 160M581.8 50L581.8 160M581.8 270L581.8 160M636.4 50L636.4 160M636.4 270L636.4 160M690.9 50L670 160M690.9 270L670 160M745.5 50L670 160M745.5 270L670 160M800 50L670 160M800 270L670 160"/>
 <path class="s" d="M330 160H670"/>
 <g class="fill"><rect x="197" y="47" width="6" height="6"/><rect x="197" y="267" width="6" height="6"/><rect x="251.5" y="47" width="6" height="6"/><rect x="251.5" y="267" width="6" height="6"/><rect x="306.1" y="47" width="6" height="6"/><rect x="306.1" y="267" width="6" height="6"/><rect x="360.6" y="47" width="6" height="6"/><rect x="360.6" y="267" width="6" height="6"/><rect x="415.2" y="47" width="6" height="6"/><rect x="415.2" y="267" width="6" height="6"/><rect x="469.7" y="47" width="6" height="6"/><rect x="469.7" y="267" width="6" height="6"/><rect x="524.3" y="47" width="6" height="6"/><rect x="524.3" y="267" width="6" height="6"/><rect x="578.8" y="47" width="6" height="6"/><rect x="578.8" y="267" width="6" height="6"/><rect x="633.4" y="47" width="6" height="6"/><rect x="633.4" y="267" width="6" height="6"/><rect x="687.9" y="47" width="6" height="6"/><rect x="687.9" y="267" width="6" height="6"/><rect x="742.5" y="47" width="6" height="6"/><rect x="742.5" y="267" width="6" height="6"/><rect x="797" y="47" width="6" height="6"/><rect x="797" y="267" width="6" height="6"/><rect x="323" y="153" width="14" height="14"/><rect x="663" y="153" width="14" height="14"/></g>
-<g class="dims"><text x="330" y="144" text-anchor="middle">A</text><text x="670" y="144" text-anchor="middle">B</text><text x="820" y="54">řada 12 sloupů</text><text x="820" y="274">řada 12 sloupů</text><text class="side cu-t" x="820" y="164">protiváha kopíruje anténu</text></g>
+<g class="dims"><text x="342" y="150">A</text><text x="658" y="150" text-anchor="end">B</text><text class="side" x="820" y="54">řada 12 sloupů</text><text class="side" x="820" y="274">řada 12 sloupů</text><text x="820" y="164" class="side cu-t">protiváha v zemi</text></g>
     </svg>
     <figcaption>
       Půdorys. Po obou stranách stožárů stojí řada dvanácti sloupů. Protiváha
-      (čárkovaně) leží v zemi jako průmět antény, takže pod stanicí vzniká její
-      zrcadlový obraz.
+      (čárkovaně) leží v zemi jako „jakýsi průmět antény“.
     </figcaption>
   </figure>
 
@@ -297,40 +300,30 @@
     <article>
       <h3>Stožáry</h3>
       <p>
-        Dva štíhlé ocelové stožáry ční nad rovinu a jsou viditelné z několika kilometrů.
-        Každý z nich měří 150 metrů, dvaapůlkrát více než pražská Petřínská rozhledna.
+        Dva štíhlé kotvené stožáry ční nad rovinu a jsou vidět na několik kilometrů.
+        Každý z nich měří 150 metrů, dvaapůlkrát více než pražská Petřínská rozhledna.
       </p>
-      <dl class="figs"><div><dt>výška</dt><dd>150 m</dd></div></dl>
     </article>
     <article>
       <h3>Střechovitá anténa</h3>
       <p>
-        Z výšky 110 metrů se anténa rozbíhá k postranním sloupům vysokým 18 metrů.
-        Závěs je prověšen o 40 metrů a na každé straně stojí dvanáct sloupů.
+        Z výšky 110 metrů se anténa rozbíhá k postranním sloupům vysokým 18 metrů.
+        Závěs je prověšen o 40 metrů a na každé straně stojí dvanáct sloupů.
       </p>
-      <dl class="figs">
-        <div><dt>závěs</dt><dd>110 m</dd></div>
-        <div><dt>prověšení</dt><dd>40 m</dd></div>
-        <div><dt>sloupy</dt><dd>2 × 12</dd></div>
-      </dl>
     </article>
     <article>
       <h3>Zemní protiváha</h3>
       <p>
-        Pod zemí leží síť měděných kabelů o celkové délce 9 000 metrů, uložená
-        40 až 80 cm hluboko. V půdorysu tvoří jakýsi průmět antény.
+        Pod zemí leží síť měděných kabelů o celkové délce 9 000 metrů, uložená
+        40 až 80 cm hluboko. Pomáhá k dokonalému vyzáření energie z antény.
       </p>
-      <dl class="figs">
-        <div><dt>mědi</dt><dd>9 000 m</dd></div>
-        <div><dt>hloubka</dt><dd>40–80 cm</dd></div>
-      </dl>
     </article>
     <article>
       <h3>Vlastní elektrárna</h3>
       <p>
         Stanici normálně napájela Středočeská hydroelektrárna. Pro případ její poruchy
         měla stanice záložní elektrárnu. Pohonné elektrické stroje dodala firma
-        F. Křižík a spol.
+        F. Křižík a spol.
       </p>
     </article>
   </div>
@@ -339,104 +332,144 @@
   <section class="chapter" id="vysilace" aria-labelledby="h-vysilace">
     <h2 id="h-vysilace">Dvě stanice, jeden éter</h2>
     <p class="lead">
-      Poděbrady nezačínaly ve velkém. Nejprve přišla malá stanice v provizorním
+      Poděbrady nezačínaly ve velkém. Nejprve přišla malá stanice v provizorním
       baráku, velký systém pro zaoceánský provoz se rodil vedle ní.
     </p>
     <div class="cols">
       <div class="body">
         <p>
-          Malá stanice systému Telefunken pracuje zatím jen v provizorní budově.
-          Radiotelegraficky se dorozumívá se všemi evropskými stanicemi a telefonie
-          je po novém zařízení plně uspokojivá.
+          Malá stanice systému Telefunken pracuje zatím jen v provizorní budově.
+          Radiotelegraficky se dorozumívá se všemi evropskými stanicemi a telefonie
+          je díky novému zařízení úplně uspokojivá.
         </p>
         <p>
           Velká stanice francouzského systému Latour-Bethenot má dva alternátory
-          po 50 kW. Bude sloužit zaoceánskému provozu a dokončena má být počátkem roku 1924.
+          po 50 kW. Bude sloužit zaoceánskému provozu a dokončena má být počátkem roku 1924.
         </p>
       </div>
     </div>
 
     <table class="compare">
-      <caption class="skip">Srovnání malé a velké stanice</caption>
+      <caption class="skip">Srovnání malé a velké stanice</caption>
       <thead>
         <tr><td></td><th scope="col">Malá stanice</th><th scope="col">Velká stanice</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Výkon</th><td class="num">5 kW</td><td class="num">100 kW</td></tr>
-        <tr><th scope="row">Systém</th><td>Telefunken</td><td>Latour-Bethenot, dva alternátory po 50 kW</td></tr>
-        <tr><th scope="row">Budova</th><td>provizorní barák</td><td>nová strojovna</td></tr>
+        <tr><th scope="row">Výkon</th><td class="num">5 kW</td><td class="num">100 kW</td></tr>
+        <tr><th scope="row">Systém</th><td>Telefunken</td><td>Latour-Bethenot, dva alternátory po 50 kW</td></tr>
+        <tr><th scope="row">Budova</th><td>zatím provizorní barák</td><td>strojovna ve stavbě</td></tr>
         <tr><th scope="row">Spojení</th><td>Evropa</td><td>zaoceánský provoz</td></tr>
-        <tr><th scope="row">Stav v roce 1923</th><td>v provozu od ledna</td><td>ve stavbě</td></tr>
+        <tr><th scope="row">Stav v roce 1923</th><td>v provozu od ledna</td><td>ve stavbě</td></tr>
       </tbody>
     </table>
 
     <ol class="when" aria-label="Harmonogram">
-      <li><time>leden 1923</time><p>Malá stanice o výkonu 5 kW je odevzdána do provozu a dorozumívá se se všemi evropskými stanicemi.</p></li>
-      <li><time>během roku 1923</time><p>Stavba strojovny pro obě stanice finišuje. Telefonie je po novém zařízení spolehlivá.</p></li>
-      <li><time>počátek 1924</time><p>Má být dokončena stanice Latour-Bethenot o výkonu 100 kW pro dálkový a zaoceánský provoz.</p></li>
+      <li><time>leden 1923</time><p>Malá stanice o výkonu 5 kW je odevzdána do provozu a dorozumívá se se všemi evropskými stanicemi.</p></li>
+      <li><time>během roku 1923</time><p>Pokračuje stavba strojovny, do které se přestěhují obě stanice.</p></li>
+      <li><time>počátek 1924</time><p>Asi v této době má být hotová stanice Latour-Bethenot o výkonu 100 kW pro dálkový a zaoceánský provoz.</p></li>
     </ol>
   </section>
 
   <section class="chapter" id="spojeni" aria-labelledby="h-spojeni">
-    <h2 id="h-spojeni">Z Prahy přímo do éteru</h2>
+    <h2 id="h-spojeni">Z Prahy přímo do éteru</h2>
     <div class="cols">
       <div class="body">
         <p>
-          Telegramy se neodesílají z Poděbrad. Z Prahy je sem přivádí zvláštní
+          Telegramy se neodesílají z Poděbrad. Z Prahy je sem přivádí zvláštní
           telegrafická linka, která přenáší impulsy Morseova vysílače. Stanice je
-          pak vyzáří do prostoru. Klíč tak ležel v hlavním městě, anténa na venkově.
+          pak vyzáří do prostoru. Klíč je v hlavním městě, anténa na venkově.
         </p>
-        <svg class="route" viewBox="0 0 600 120" role="img" aria-label="Schéma: Morseův klíč v Praze, telegrafická linka do Poděbrad, vysílač a anténa vyzařují do éteru">
-          <path class="s" d="M20 70H120M40 70V58h60v12M70 58V44"/>
-          <path class="s" d="M120 70H400"/>
-          <path class="s dash" d="M140 78H380"/>
-          <path class="s" d="M400 50h60v40h-60zM460 70h30M490 70V20M478 32l12-12 12 12"/>
-          <path class="s wave" d="M515 26a16 16 0 0 1 0 22M528 16a30 30 0 0 1 0 42M541 6a44 44 0 0 1 0 62"/>
-          <text class="key" x="20" y="108">Praha</text>
-          <text x="260" y="62" text-anchor="middle">telegrafická linka</text>
-          <text class="key" x="400" y="108">Poděbrady</text>
-        </svg>
       </div>
       <aside class="aside" aria-labelledby="h-stavba">
         <h3 id="h-stavba">Kdo stanici stavěl</h3>
         <dl class="builders">
-          <div><dt>Telefunken</dt><dd>malá stanice, 5 kW</dd></div>
-          <div><dt>Société française radio-électrique</dt><dd>velká stanice Latour-Bethenot, 100 kW</dd></div>
-          <div><dt>F. Křižík a spol.</dt><dd>elektrické pohonné stroje</dd></div>
+          <div><dt>Telefunken</dt><dd>malá stanice, 5 kW</dd></div>
+          <div><dt>Société française radio-électrique</dt><dd>velká stanice Latour-Bethenot, 100 kW</dd></div>
+          <div><dt>F. Křižík a spol.</dt><dd>elektrické pohonné stroje</dd></div>
           <div><dt>Středočeská hydroelektrárna</dt><dd>hlavní zdroj proudu</dd></div>
         </dl>
       </aside>
     </div>
   </section>
 
+  <section class="chapter" id="amerika" aria-labelledby="h-amerika">
+    <h2 id="h-amerika">Rok 1931: přímo do New Yorku</h2>
+    <p class="lead">
+      Do Ameriky se nakonec vysílalo na krátkých vlnách. Depeše tam a odpovědi zpět
+      šly dvěma oddělenými cestami, aby se vysílač a přijímač nerušily.
+    </p>
+    <svg class="route" viewBox="0 0 1000 300" role="img" aria-labelledby="route-title">
+      <title id="route-title">Cesta depeší v roce 1931. Tam: radioústředna Praha, vysílač Poděbrady, přijímač Riverhead, New York. Zpět: New York, vysílač Rocky Point, přijímač Bílá Hora, Praha.</title>
+      <path class="s out" d="M60 150V70H270M730 70H940V150"/>
+      <path class="s dash out" d="M282 70H718"/>
+      <path class="s" d="M940 150V230H730M270 230H60V150"/>
+      <path class="s dash" d="M718 230H282"/>
+      <path class="tip out" d="M508 70l-14-7v14z"/><path class="tip" d="M492 230l14-7v14z"/>
+      <circle class="tip out" cx="270" cy="70" r="6"/><circle class="tip out" cx="730" cy="70" r="6"/>
+      <circle class="tip" cx="270" cy="230" r="6"/><circle class="tip" cx="730" cy="230" r="6"/>
+      <circle class="tip" cx="60" cy="150" r="8"/><circle class="tip" cx="940" cy="150" r="8"/>
+      <text class="key" x="84" y="157">Praha</text><text class="sub" x="84" y="180">radioústředna v Jindřišské</text>
+      <text class="key" x="916" y="157" text-anchor="end">New York</text><text class="sub" x="916" y="180" text-anchor="end">Broad Street</text>
+      <text class="key" x="270" y="44" text-anchor="middle">Poděbrady</text><text class="sub" x="270" y="98" text-anchor="middle">vysílač</text>
+      <text class="key" x="730" y="44" text-anchor="middle">Riverhead</text><text class="sub" x="730" y="98" text-anchor="middle">přijímač</text>
+      <text class="key" x="270" y="272" text-anchor="middle">Bílá Hora</text><text class="sub" x="270" y="212" text-anchor="middle">přijímač</text>
+      <text class="key" x="730" y="272" text-anchor="middle">Rocky Point</text><text class="sub" x="730" y="212" text-anchor="middle">vysílač</text>
+      <text x="500" y="44" text-anchor="middle">vlna 22 m</text>
+      <text x="500" y="157" text-anchor="middle">6 765 km</text>
+    </svg>
+    <div class="cols">
+      <div class="body">
+        <h3>Depeše na papírové pásce</h3>
+        <p>
+          V pražské telegrafní ústředně v Jindřišské ulici se text vyděroval v Morseově
+          abecedě na proužek papíru. Přístroj ho převedl na proudové impulsy, ty šly
+          drátem do Poděbrad a odtud směrovou anténou namířenou na New York.
+        </p>
+        <p>
+          V prosinci 1930 přijímala Amerika od 13 do 19 hodin průměrně sto slov za minutu.
+          Večer se signál ztrácel, rychlost klesala až na třicet slov a každé se vysílalo dvakrát.
+        </p>
+      </div>
+      <aside class="aside" aria-labelledby="h-kv">
+        <h3 id="h-kv">Krátkovlnné vysílače</h3>
+        <dl class="builders">
+          <div><dt>Dva stejné vysílače</dt><dd>po 20 kW, systém Telefunken</dd></div>
+          <div><dt>Krešl a spol., Praha</dt><dd>firma, která je postavila</dd></div>
+          <div><dt>Volačky</dt><dd>OKI na vlně 22 m, OKH na vlně 44 m</dd></div>
+          <div><dt>Směrové antény</dt><dd>na dřevěných stožárech, vysoké 32 a 34 m</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
   <section class="chapter" id="archiv" aria-labelledby="h-archiv">
-    <h2 id="h-archiv">Slova z roku 1923</h2>
+    <h2 id="h-archiv">Slova z roku 1923</h2>
     <figure class="quote" style="margin-top:2.5rem">
       <blockquote>
-        „Sto padesát metrů vysoko k nebesům třímá svá kovová dvě žezla, své dva stožáry,
-        na nichž jako obrovská pavučina visí jeho antena.“
+        „Naše budoucí největší vysílací stanice! Sto padesát metrů vysoko k nebesům třímá svá kovová dvě žezla, své dva stožáry,
+        na nichž jako obrovská pavučina visí její antena.“
       </blockquote>
-      <figcaption>Radioamatér, č. 15, ročník I., 1923. Přepis dobového textu.</figcaption>
+      <figcaption>Radioamatér, č. 15, ročník I., 1923. Přepis na stránkách <a href="https://www.radiosvet.wz.cz/podebr23/podebr23.html" target="_blank" rel="noopener noreferrer">Radiosvět</a>.</figcaption>
     </figure>
     <div class="cols">
       <div class="body">
         <h3>Dobová fotografie</h3>
         <p>
-          Článek doprovázel pohled z jednoho stožáru, z výšky 25 m, na druhý, 150 m
-          vysoký, a na rozestavěnou budovu. Snímek vznikl při kladení protiváhy, sítě
-          měděných kabelů o délce 9 000 m uložených 40 cm pod povrchem země.
+          Článek doprovázel pohled z jednoho stožáru, z výšky 25 m, na druhý, 150 m
+          vysoký, a na rozestavěnou budovu. Snímek vznikl při kladení protiváhy, sítě
+          měděných kabelů. Je k vidění <a href="https://www.radiosvet.wz.cz/podebr23/podebr23.html" target="_blank" rel="noopener noreferrer">u přepisu článku</a>.
         </p>
         <p>
-          Článek je zveřejněn s laskavým svolením OK1UU, dříve OK1VVW, který má
+          Přepis na Radiosvětu je zveřejněn se svolením OK1UU (dříve OK1VVW), který má
           celý první ročník Radioamatéra naskenovaný na svých stránkách.
         </p>
       </div>
       <aside class="aside" aria-labelledby="h-zdroje">
         <h3 id="h-zdroje">Zdroje</h3>
         <ul class="sources">
-          <li><a href="http://www.ok1uu.com/radioamater/radioamater1922.htm" target="_blank" rel="noopener noreferrer">Naskenované ročníky Radioamatéra</a></li>
-          <li><a href="http://www.ok1uu.com/" target="_blank" rel="noopener noreferrer">Stránky OK1UU</a></li>
-          <li><a href="http://www.radiosvet.wz.cz/#historie" target="_blank" rel="noopener noreferrer">Radiosvět, historie</a></li>
+          <li><a href="https://www.radiosvet.wz.cz/podebr23/podebr23.html" target="_blank" rel="noopener noreferrer">Radio-Poděbrady, 1923</a><span>Radioamatér, č. 15, ročník 1. Zdroj kapitol o stavbě a technice.</span></li>
+          <li><a href="https://www.radiosvet.wz.cz/podebrady/podebrady.html" target="_blank" rel="noopener noreferrer">Vysílací stanice v Poděbradech, 1931</a><span>Radio telegrafie a telefonie, únor 1931. Zdroj kapitoly o New Yorku.</span></li>
+          <li><a href="http://www.ok1uu.com/radioamater/radioamater1922.htm" target="_blank" rel="noopener noreferrer">Naskenovaný Radioamatér</a><span>První ročník časopisu na stránkách OK1UU.</span></li>
         </ul>
       </aside>
     </div>
@@ -445,15 +478,16 @@
 
 <footer>
   <p>
-    Texty vycházejí z článku časopisu Radioamatér (1923). Historické údaje jsou
-    uváděny tak, jak je zachytil dobový tisk. Výkresy jsou orientační, sestavené
-    z rozměrů uvedených v článku.
+    Texty vycházejí z článků v časopisech Radioamatér (1923) a Radio telegrafie
+    a telefonie (1931) a uvádějí údaje tak, jak je zachytil dobový tisk. Výkresy jsou
+    orientační: výšky jsou z článku, rozestupy a kotvení odhadnuté.
   </p>
   <nav aria-label="Patička">
     <a href="#historie">Historie</a>
     <a href="#technika">Technika</a>
     <a href="#vysilace">Vysílače</a>
-    <a href="#archiv">Archiv</a>
+    <a href="#amerika">Amerika 1931</a>
+    <a href="#archiv">Zdroje</a>
     <a href="#top">Zpět nahoru</a>
   </nav>
 </footer>

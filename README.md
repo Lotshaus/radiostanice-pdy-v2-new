@@ -1,7 +1,8 @@
 # Rádiovky Poděbrady — 1923
 
-Jednostránkový moderní web o poděbradské radiotelegrafické stanici podle článku
-z časopisu *Radioamatér* (č. 15, ročník 1, 1923).
+Jednostránkový web o poděbradské radiotelegrafické stanici podle dobových článků
+z časopisů *Radioamatér* (č. 15, ročník 1, 1923) a *Radio telegrafie a telefonie*
+(únor 1931).
 
 **Web:** https://lotshaus.github.io/radiostanice-pdy-v2-new/
 
@@ -10,6 +11,7 @@ z časopisu *Radioamatér* (č. 15, ročník 1, 1923).
 - historie stavby stanice v poděbradských mokřinách,
 - technické parametry a čísla (150 m stožáry, výkon vysílačů),
 - vysílače a spojení,
+- přímé spojení s New Yorkem v roce 1931,
 - odkazy na původní zdroje.
 
 ## Technologie
@@ -28,7 +30,9 @@ z časopisu *Radioamatér* (č. 15, ročník 1, 1923).
 GitHub Pages z větve `main`, kořenová složka. Stačí upravit `index.html`
 a pushnout.
 
-## Zdroj
+## Zdroje
 
-Text vychází z dobového článku z roku 1923, zkráceného a upraveného pro web.
-Zpracování vzniklo s pomocí AI.
+- [Radio-Poděbrady, Radioamatér č. 15, 1923](https://www.radiosvet.wz.cz/podebr23/podebr23.html)
+- [Vysílací stanice v Poděbradech, Radio telegrafie a telefonie, únor 1931](https://www.radiosvet.wz.cz/podebrady/podebrady.html)
+
+Texty jsou pro web zkrácené a upravené. Zpracování vzniklo s pomocí AI.
